@@ -13,6 +13,7 @@ const posts = (await getCollection('writing', ({ data }) => !data.draft))
   .slice(0, 3);
 
 const lc = leetcode.solved;
+const lcSnapshotDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(leetcode.fetchedAt));
 const lcPct = lc.all > 0 ? { easy: (lc.easy / lc.all) * 100, medium: (lc.medium / lc.all) * 100 } : { easy: 0, medium: 0 };
 const ringStyle = `background: conic-gradient(var(--gold) 0 ${lcPct.easy}%, var(--maroon) ${lcPct.easy}% ${lcPct.easy + lcPct.medium}%, var(--black-3) ${lcPct.easy + lcPct.medium}% 100%);`;
 
@@ -257,7 +258,7 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeri
               <div><small>Hard</small> {lc.hard}</div>
             </div>
           </div>
-          <p class="stat-note">Updated daily at build time · <a href={`https://leetcode.com/u/${leetcode.user}/`} rel="noopener">View profile →</a></p>
+          <p class="stat-note">Stats as of <time datetime={leetcode.fetchedAt}>{lcSnapshotDate}</time> UTC · <a href={`https://leetcode.com/u/${leetcode.user}/`} rel="noopener">View profile →</a></p>
         </div>
       </div>
     </div>
