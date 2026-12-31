@@ -4,7 +4,7 @@
 import { writeFile, readFile } from 'node:fs/promises';
 
 const GH_USER = 'niraj-nirmal';
-const LC_USER = 'NirajNirmal';
+const LC_USER = 'cosmic_recursion';
 const UA = { 'User-Agent': 'portfolio-build' };
 
 async function save(path, data) {
